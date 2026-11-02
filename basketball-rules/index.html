@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263B60">
+<title>籃球班後半學期｜賽制互動版</title>
+<style>
+:root{--bg:#F4F6F9;--navy:#263B60;--gold:#D99F46;--dg:#8A5E14;--tx2:#3E4F6E;--line:#C9D2DF;--card:#fff;--slate:#70829E;--ok:#2E7D4F;--bad:#B3392F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:rgba(217,159,70,.25)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--navy);font-family:"Noto Sans TC","Noto Sans JP","Microsoft JhengHei",system-ui,sans-serif;font-size:17px;line-height:1.6;padding-bottom:60px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+header{background:var(--navy);color:#EDEBE6;padding:20px 0 16px;border-bottom:4px solid var(--gold)}
+header .k{color:var(--gold);font-weight:700;font-size:15px}
+header h1{font-size:26px;line-height:1.3;margin:2px 0 10px}
+.lang{display:flex;gap:8px;flex-wrap:wrap}
+.chip,.btn{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .08s,background .12s}
+.lang .chip{padding:6px 14px;border:1px solid #6d7fa0;border-radius:999px;font-size:15px;color:#EDEBE6}
+.lang .chip.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.chip:active,.btn:active,.hit{transform:scale(.94)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--tx2);font-size:15px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+nav a:active{background:var(--gold);color:var(--navy)}
+section{padding:26px 0 6px}
+h2{font-size:24px;line-height:1.35;margin-bottom:4px;padding-left:12px;border-left:6px solid var(--gold)}
+.sub{color:var(--tx2);font-size:15px;margin:0 0 14px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin-bottom:4px}
+.m{color:var(--tx2);font-size:15px}
+.big{font-size:20px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 200px}
+.team{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-weight:800;font-size:18px;vertical-align:middle}
+.tA{background:var(--navy);color:#fff}.tB{background:var(--gold);color:var(--navy)}.tC{background:var(--slate);color:#fff}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#EDEBE6;font-size:14px;font-weight:700;color:var(--dg);margin-right:6px}
+.btn{display:inline-block;padding:10px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn[disabled],.btn.dis{opacity:.35;pointer-events:none}
+.games{display:grid;gap:8px}
+.game{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;touch-action:manipulation}
+.game.on{border-color:var(--gold);background:#FFF8EA}
+.game:active{transform:scale(.97)}
+.game .g{font-weight:800;width:64px}
+.game .wk{color:var(--tx2);font-size:14px;margin-left:auto}
+.bar{height:22px;border-radius:11px;background:#E4E9F0;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+input[type=number]{width:84px;font:inherit;font-size:20px;font-weight:700;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;color:var(--navy);background:#fff}
+.res{border-radius:14px;padding:12px 16px;font-weight:700}
+.res.ok{background:#E3F3EA;color:var(--ok)}.res.bad{background:#FBE6E3;color:var(--bad)}.res.neu{background:#EDEBE6;color:var(--navy)}
+.pick{font-size:21px}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.pM{background:#DDE6F4;color:var(--navy)}.pF{background:#FBE4D5;color:#8A3B12}.pN{background:#EDEBE6;color:var(--tx2)}
+.rost{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rost div{background:#F4F6F9;border-radius:12px;padding:8px;text-align:center;font-size:15px}
+.opt{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;touch-action:manipulation}
+.opt:active{transform:scale(.98)}
+.opt.right{border-color:var(--ok);background:#E3F3EA}.opt.wrong{border-color:var(--bad);background:#FBE6E3}
+.prog{height:8px;background:#E4E9F0;border-radius:4px;overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:var(--gold);transition:width .25s}
+select{font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy)}
+label.f{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+footer{margin-top:26px;color:var(--tx2);font-size:14px;text-align:center;padding:0 16px}
+.sm{font-size:14px;color:var(--tx2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="k" id="hk"></div><h1 id="ht"></h1>
+  <div class="lang" id="lang"></div>
+</div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+(function(){
+"use strict";
+var langs=[["zh","中文"],["vi","Tiếng Việt"],["ja","日本語"]];
+var lang="zh";
+try{var q=new URLSearchParams(location.search).get("lang");var sv=localStorage.getItem("bb_lang");
+ var nl=(navigator.language||"").slice(0,2);
+ lang=(q&&["zh","vi","ja"].indexOf(q)>=0)?q:(sv||(nl==="vi"?"vi":nl==="ja"?"ja":"zh"));}catch(e){}
+function L(zh,vi,ja){return lang==="vi"?vi:lang==="ja"?ja:zh;}
+function tm(t){return '<span class="team t'+t+'">'+t+'</span>';}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+
+/* ---------- 狀態 ---------- */
+var S={
+  game:0,
+  fin:[null,null,null],
+  d:{boys:15,girls:9,cap:{A:"M",B:"M",C:"F"},picks:[]},
+  tr:{A:0,B:0,C:0,done:false},
+  q:{i:0,score:0,ans:null,done:false,streak:0,best:0}
+};
+
+/* ---------- 賽程資料 ---------- */
+var games=[
+ {n:1,wk:10,a:"A",b:"B",s:"C"},{n:2,wk:10,a:"B",b:"C",s:"A"},
+ {n:3,wk:11,a:"C",b:"A",s:"B"},{n:4,wk:11,a:"A",b:"B",s:"C"},
+ {n:5,wk:12,a:"B",b:"C",s:"A"},{n:6,wk:12,a:"C",b:"A",s:"B"}];
+
+/* ---------- 測驗題 ---------- */
+function quiz(){return [
+ {q:L("預賽 Game 2（B 隊對 C 隊）時，誰負責計時、計分、裁判？","Ở trận 2 vòng loại (B đấu C), ai làm bấm giờ, ghi điểm, trọng tài?","予選 Game 2（B対C）で、計時・得点記録・審判を担当するのは？"),
+  o:[L("A 隊","Đội A","Aチーム"),L("B 隊","Đội B","Bチーム"),L("C 隊","Đội C","Cチーム")],a:0,
+  e:L("沒有上場的第三隊擔任賽務，所以是 A 隊。","Đội thứ ba không thi đấu sẽ làm điều hành, nên là đội A.","試合に出ない3つ目のチームが運営を担当するので、Aチームです。")},
+ {q:L("預賽三隊兩次循環，一共幾場？","Vòng loại có 3 đội đấu vòng tròn 2 lượt, tổng cộng mấy trận?","予選は3チームの2回戦総当たり。全部で何試合？"),
+  o:["3","6","9"],a:1,
+  e:L("三隊互打一輪是 3 場，打兩輪共 6 場。","Một vòng 3 trận, hai vòng là 6 trận.","1巡で3試合、2巡で全6試合です。")},
+ {q:L("預賽每半場幾分鐘？時間怎麼算？","Mỗi hiệp vòng loại bao nhiêu phút? Tính giờ thế nào?","予選の1ハーフは何分？時計はどうなる？"),
+  o:[L("5 分鐘，跑表","5 phút, đồng hồ chạy liên tục","5分・時計は止めない"),L("5 分鐘，停錶","5 phút, đồng hồ dừng","5分・時計を止める"),L("10 分鐘，停錶","10 phút, đồng hồ dừng","10分・時計を止める")],a:1,
+  e:L("每半場 5 分鐘，停錶。","Mỗi hiệp 5 phút, đồng hồ dừng.","各ハーフ5分、時計を止めます。")},
+ {q:L("隊長是男生，選秀第 1 輪要先選誰？","Đội trưởng là nam, vòng chọn đầu tiên phải chọn ai trước?","キャプテンが男子の場合、1巡目はだれを選ぶ？"),
+  o:[L("男生","Nam","男子"),L("女生","Nữ","女子"),L("都可以","Tùy ý","どちらでもよい")],a:1,
+  e:L("隊長男生：第 1 輪選女生，第 2 輪再選男生。","Đội trưởng nam: vòng 1 chọn nữ, vòng 2 chọn nam.","キャプテンが男子：1巡目は女子、2巡目は男子を選びます。")},
+ {q:L("女生投籃時，男生可以用手封阻嗎？","Khi nữ ném rổ, nam có được dùng tay chặn không?","女子のシュート時、男子は手でブロックしてよい？"),
+  o:[L("可以","Được","よい"),L("不可以","Không được","いけない")],a:1,
+  e:L("女生投籃時，男生不得以手封阻。","Khi nữ ném rổ, nam không được dùng tay chặn.","女子のシュート時、男子は手でブロックできません。")},
+ {q:L("A 隊團隊能力積分 31、B 隊 36、C 隊 40。要不要啟動球員交易？","Điểm năng lực đội A=31, B=36, C=40. Có cần trao đổi cầu thủ không?","チーム能力ポイントがA=31、B=36、C=40。トレードは必要？"),
+  o:[L("要，差距 9 分，超過 8 分","Cần, chênh 9 điểm, vượt quá 8","必要。差は9で8を超える"),L("不用，差距在 8 分以內","Không cần, chênh trong 8 điểm","不要。差は8以内")],a:0,
+  e:L("最高 40 減最低 31 等於 9，超過 8 分，要交易。","Cao nhất 40 trừ thấp nhất 31 là 9, vượt quá 8 nên phải trao đổi.","最高40−最低31＝9で、8を超えるのでトレードします。")},
+ {q:L("決賽每一節，賽務工作怎麼安排？","Ở chung kết, công tác điều hành mỗi hiệp sắp xếp thế nào?","決勝の各クォーターで、運営係はどう決める？"),
+  o:[L("只由一隊負責","Chỉ một đội phụ trách","1チームだけが担当"),L("每隊至少各派 1 人","Mỗi đội cử ít nhất 1 người","各チームが最低1人ずつ出す"),L("老師全部做","Giáo viên làm hết","先生が全部行う")],a:1,
+  e:L("每隊每一節，最少各派出 1 人擔任計時、計分、裁判。","Mỗi đội, mỗi hiệp cử ít nhất 1 người làm bấm giờ, ghi điểm, trọng tài.","各チーム、各クォーターで最低1人ずつ出します。")},
+ {q:L("女生投進一個 2 分球，依規則算幾分？","Nữ ném vào một quả 2 điểm, theo luật tính mấy điểm?","女子が2点シュートを決めたら、何点？"),
+  o:["2","4","6"],a:1,
+  e:L("女生得分 2 倍，所以 2 分球算 4 分。","Điểm của nữ gấp đôi nên quả 2 điểm tính 4 điểm.","女子の得点は2倍なので、2点シュートは4点です。")}
+];}
+
+/* ---------- 選秀邏輯 ---------- */
+function dPool(){
+  var b=S.d.boys,g=S.d.girls;
+  ["A","B","C"].forEach(function(t){S.d.cap[t]==="M"?b--:g--;});
+  S.d.picks.forEach(function(p){p.g==="M"?b--:g--;});
+  return {b:b,g:g};
+}
+function dNext(){
+  var k=S.d.picks.length,r=Math.floor(k/3),pos=k%3;
+  var order=r%2===0?["A","B","C"]:["C","B","A"];
+  var team=order[pos];var p=dPool();var need=null;
+  if(p.b>0&&p.g>0){
+    var cm=S.d.cap[team]==="M";
+    need=(r%2===0)?(cm?"F":"M"):(cm?"M":"F");
+  }
+  return {team:team,round:r+1,need:need,pool:p};
+}
+
+/* ---------- 畫面 ---------- */
+function secOverview(){
+ var c=[["9",L("第 9 週","Tuần 9","第9週"),L("分隊、選秀、賽務教學、友誼賽","Chia đội, chọn người (draft), học điều hành, trận giao hữu","チーム分け、ドラフト、運営の練習、練習試合")],
+  ["10",L("第 10–12 週","Tuần 10–12","第10–12週"),L("階段 1：五對五預賽","Giai đoạn 1: vòng loại 5 đấu 5","ステージ1：5対5 予選")],
+  ["13",L("第 13–15 週","Tuần 13–15","第13–15週"),L("階段 2：五對五決賽","Giai đoạn 2: chung kết 5 đấu 5","ステージ2：5対5 決勝")]];
+ return '<section id="s1"><h2>'+L("後半學期三步驟","Ba bước của nửa học kỳ sau","後半学期の3ステップ")+'</h2>'+
+ c.map(function(x){return '<div class="card"><span class="tag">'+x[1]+'</span><div class="big" style="margin-top:6px">'+x[2]+'</div></div>';}).join("")+'</section>';
+}
+function secMid(){
+ return '<section id="s2"><h2>'+L("期中成績怎麼算","Cách tính điểm giữa kỳ","中間成績の計算方法")+'</h2>'+
+ '<div class="card"><div class="bar" style="height:34px"><i style="width:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">50%</i><i style="width:50%;background:var(--gold);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center">50%</i></div>'+
+ '<div class="row" style="margin-top:10px"><div><b>'+L("前八週出缺席","Chuyên cần 8 tuần đầu","前半8週の出欠席")+'</b></div><div><b>'+L("三對三出賽次數","Số lần ra sân 3 đấu 3","3対3の出場回数")+'</b></div></div></div>'+
+ '<div class="card"><h3><span class="tag">'+L("加分","Cộng điểm","加点")+'</span></h3><div>'+L("參加「兩人小組全場進攻挑戰測驗」：傳切 give & go ＋ 切傳 cut & pass","Tham gia bài kiểm tra tấn công cả sân theo cặp: chuyền rồi cắt (give & go) + cắt rồi nhận chuyền (cut & pass)","2人1組フルコート攻撃チャレンジテストに参加：パス＆カット give & go、カット＆パス cut & pass")+'</div></div>'+
+ '<div class="card"><h3><span class="tag">'+L("扣分","Trừ điểm","減点")+'</span></h3><div>'+L("未輪值借還上課器材","Không thực hiện phiên mượn và trả dụng cụ của lớp","授業用具の貸出・返却の当番をしなかった場合")+'</div></div></section>';
+}
+function secPrelim(){
+ var g=games[S.game];
+ var list=games.map(function(x,i){return '<button class="game'+(i===S.game?' on':'')+'" data-act="game" data-i="'+i+'"><span class="g">Game '+x.n+'</span>'+tm(x.a)+'<span>vs</span>'+tm(x.b)+'<span class="wk">'+L("第 "+x.wk+" 週","Tuần "+x.wk,"第"+x.wk+"週")+'</span></button>';}).join("");
+ var roles=[[L("計時","Bấm giờ","計時"),L("計時（タイムキーパー）","","")],[L("計分","Ghi điểm","得点記録")],[L("裁判","Trọng tài","審判")]];
+ var r=[L("計時","Bấm giờ","計時（タイムキーパー）"),L("計分","Ghi điểm","得点記録（スコアラー）"),L("裁判","Trọng tài","審判")];
+ return '<section id="s3"><h2>'+L("預賽：三隊兩次循環","Vòng loại: 3 đội đấu vòng tròn 2 lượt","予選：3チームの2回戦総当たり")+'</h2>'+
+ '<div class="sub">'+L("共 6 場，每場上、下半場各 5 分鐘（停錶）。名次同分時，依籃球規則的得失分差決定。","Tổng 6 trận, mỗi trận hiệp 1 và hiệp 2 mỗi hiệp 5 phút (đồng hồ dừng). Khi bằng điểm, xếp hạng theo hiệu số điểm theo luật bóng rổ.","全6試合、各試合は前半・後半各5分（時計を止める）。同順位の場合は、バスケットボールのルールに基づく得失点差で決める。")+'</div>'+
+ '<div class="games">'+list+'</div>'+
+ '<div class="card" style="margin-top:12px"><div class="m">'+L("點上面任何一場，看誰上場、誰負責賽務","Chạm vào một trận ở trên để xem ai thi đấu, ai điều hành","上の試合をタップすると、出場チームと運営チームが分かります")+'</div>'+
+ '<div class="pick" style="margin:8px 0">'+tm(g.a)+' vs '+tm(g.b)+' '+L("比賽中","đang thi đấu","試合中")+'</div>'+
+ '<div class="res neu">'+tm(g.s)+' '+L("全隊擔任賽務","cả đội điều hành","全員が運営を担当")+'</div>'+
+ '<div class="row" style="margin-top:8px">'+r.map(function(x){return '<div class="chip" style="padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:center;cursor:default">'+x+'</div>';}).join("")+'</div></div></section>';
+}
+function finWins(){var a=0,b=0;S.fin.forEach(function(x){if(x==="1")a++;if(x==="2")b++;});return [a,b];}
+function secFinal(){
+ var w=finWins();
+ var rows=[0,1,2].map(function(i){
+  var v=S.fin[i];
+  return '<div class="card"><div class="row" style="align-items:center"><div><span class="tag">'+L("第 "+(13+i)+" 週","Tuần "+(13+i),"第"+(13+i)+"週")+'</span><b>'+L("決賽 Game ","Chung kết trận ","決勝 第")+(i+1)+L("","","戦")+'</b></div>'+
+  '<div style="display:flex;gap:8px"><button class="btn '+(v==="1"?"gold":"line")+'" data-act="fin" data-i="'+i+'" data-v="1">'+L("隊 1 勝","Đội 1 thắng","チーム1勝")+'</button>'+
+  '<button class="btn '+(v==="2"?"gold":"line")+'" data-act="fin" data-i="'+i+'" data-v="2">'+L("隊 2 勝","Đội 2 thắng","チーム2勝")+'</button></div></div></div>';}).join("");
+ var msg=(w[0]>=2||w[1]>=2)?L("有一隊先拿到 2 勝；第 3 場依舊進行。","Đã có đội thắng 2 trận; trận 3 vẫn thi đấu bình thường.","先に2勝したチームが出ましたが、第3戦も行います。"):L("三戰兩勝制","Thể thức thắng 2 trong 3 trận","3試合で先に2勝");
+ return '<section id="s4"><h2>'+L("決賽：三戰兩勝","Chung kết: thắng 2 trong 3 trận","決勝：3試合で先に2勝")+'</h2>'+
+ '<div class="sub">'+L("預賽淘汰 1 隊，被淘汰隊伍的同學再選拔加入決賽兩隊。每場 4 節，每節 5 分鐘。每隊每一節，最少各派出 1 人擔任計時、計分、裁判。","Loại 1 đội ở vòng loại, các bạn của đội bị loại được chọn lại để vào hai đội chung kết. Mỗi trận 4 hiệp, mỗi hiệp 5 phút. Mỗi đội, mỗi hiệp cử ít nhất 1 người làm bấm giờ, ghi điểm, trọng tài.","予選で1チームが敗退。敗退チームの人は再選抜で決勝2チームに加わる。各試合は4クォーター、各5分。各チーム、各クォーターで最低1人ずつ、計時・得点記録・審判を担当する。")+'</div>'+rows+
+ '<div class="res neu">'+L("目前","Hiện tại","現在")+' '+w[0]+' : '+w[1]+'　'+msg+'</div></section>';
+}
+function secDraft(){
+ var d=S.d,n=dNext(),p=n.pool,done=(p.b+p.g)<=0;
+ var cnt={A:{M:0,F:0},B:{M:0,F:0},C:{M:0,F:0}};
+ ["A","B","C"].forEach(function(t){cnt[t][d.cap[t]]++;});
+ d.picks.forEach(function(x){cnt[x.t][x.g]++;});
+ var capSel=["A","B","C"].map(function(t){return '<label class="f">'+tm(t)+L("隊長","Đội trưởng","キャプテン")+'<select data-act="cap" data-t="'+t+'"><option value="M"'+(d.cap[t]==="M"?" selected":"")+'>'+L("男生","Nam","男子")+'</option><option value="F"'+(d.cap[t]==="F"?" selected":"")+'>'+L("女生","Nữ","女子")+'</option></select></label>';}).join("");
+ var needTxt=n.need==="F"?'<span class="pill pF">'+L("必須選女生","Phải chọn nữ","女子を選ぶ")+'</span>':n.need==="M"?'<span class="pill pM">'+L("必須選男生","Phải chọn nam","男子を選ぶ")+'</span>':'<span class="pill pN">'+L("不限性別","Không hạn chế giới tính","性別の制限なし")+'</span>';
+ var cur=done?'<div class="res ok">'+L("選秀完成！接著各隊計算團隊能力積分。","Chọn xong! Tiếp theo mỗi đội tính điểm năng lực đội.","ドラフト完了！次に各チームがチーム能力ポイントを計算します。")+'</div>':
+  '<div class="pick">'+L("第 "+n.round+" 輪：輪到","Vòng "+n.round+": đến lượt",n.round+"巡目：")+' '+tm(n.team)+' '+L("選","chọn","の指名")+' '+needTxt+'</div>'+
+  '<div class="row" style="margin-top:10px"><button class="btn'+(n.need==="F"?" dis":"")+'" data-act="pick" data-g="M">'+L("選了男生","Chọn nam","男子を選んだ")+'</button><button class="btn gold'+(n.need==="M"?" dis":"")+'" data-act="pick" data-g="F">'+L("選了女生","Chọn nữ","女子を選んだ")+'</button></div>';
+ var ro=["A","B","C"].map(function(t){return '<div>'+tm(t)+'<br>'+L("男 ","Nam ","男")+cnt[t].M+'　'+L("女 ","Nữ ","女")+cnt[t].F+'<br><b>'+(cnt[t].M+cnt[t].F)+L(" 人"," người","人")+'</b></div>';}).join("");
+ return '<section id="s5"><h2>'+L("選秀模擬：S 型 + 性別","Mô phỏng chọn người: kiểu chữ S + giới tính","ドラフト体験：S字方式＋性別")+'</h2>'+
+ '<div class="sub">'+L("第 1 輪 A→B→C，第 2 輪 C→B→A，依序交換。隊長男生：第 1 輪選女生、第 2 輪選男生；隊長女生則相反；單一性別選完後不再限制。","Vòng 1 A→B→C, vòng 2 C→B→A, cứ đảo thứ tự. Đội trưởng nam: vòng 1 chọn nữ, vòng 2 chọn nam; đội trưởng nữ thì ngược lại; khi một giới đã chọn hết thì không còn hạn chế.","1巡目 A→B→C、2巡目 C→B→A、以降は順番を入れ替える。キャプテンが男子：1巡目は女子、2巡目は男子。女子なら逆。どちらかの性別が選び終わったら制限なし。")+'</div>'+
+ '<div class="card"><h3>'+L("設定全班人數","Nhập số người cả lớp","クラス人数の設定")+'</h3><div class="row"><label class="f">'+L("男生","Nam","男子")+'<input type="number" min="0" max="60" value="'+d.boys+'" data-act="boys"></label><label class="f">'+L("女生","Nữ","女子")+'<input type="number" min="0" max="60" value="'+d.girls+'" data-act="girls"></label></div>'+capSel+
+ '<div class="sm">'+L("人數含隊長。這只是模擬，不會記錄任何資料。","Số người đã gồm đội trưởng. Đây chỉ là mô phỏng, không lưu dữ liệu.","人数はキャプテンを含みます。これは体験用で、データは記録されません。")+'</div></div>'+
+ '<div class="card">'+cur+'<div class="m" style="margin-top:8px">'+L("還沒被選：男生 ","Còn lại: nam ","未指名：男子")+p.b+L("、女生 ",", nữ ","、女子")+p.g+'</div><div class="rost">'+ro+'</div>'+
+ '<div class="row" style="margin-top:10px"><button class="btn line" data-act="undo"'+(d.picks.length?"":" disabled")+'>'+L("上一步","Quay lại","ひとつ戻る")+'</button><button class="btn line" data-act="reset">'+L("重來","Làm lại","やり直す")+'</button></div></div></section>';
+}
+function secTrade(){
+ var t=S.tr,sc=[t.A,t.B,t.C];var mx=Math.max.apply(null,sc),mn=Math.min.apply(null,sc),df=mx-mn;
+ var inputs=["A","B","C"].map(function(k){return '<label class="f">'+tm(k)+'<input type="number" min="0" max="999" value="'+t[k]+'" data-act="sc" data-t="'+k+'"></label>';}).join("");
+ var res="";
+ if(t.done){
+  if(df<=8){res='<div class="res ok">'+L("差距 "+df+" 分，在 8 分以內，合格，不用交易。","Chênh lệch "+df+" điểm, trong 8 điểm, đạt, không cần trao đổi.","差は"+df+"ポイントで8以内。合格、トレード不要。")+'</div>';}
+  else{
+   var ord=["A","B","C"].sort(function(a,b){return t[a]-t[b];});
+   var o2=ord.concat(ord.slice().reverse());
+   res='<div class="res bad">'+L("差距 "+df+" 分，超過 8 分，要啟動球員交易。","Chênh lệch "+df+" điểm, vượt quá 8, phải trao đổi cầu thủ.","差は"+df+"ポイントで8を超えるため、トレードを行います。")+'</div>'+
+   '<div class="card" style="margin-top:8px"><div>'+L("各隊釋出 2 人：1 位「自提球員」（本隊自選）＋ 1 位「指定球員」（另外兩隊共同指定），共 6 位進入二次選秀。","Mỗi đội cho ra 2 người: 1 “cầu thủ tự đề xuất” (đội tự chọn) + 1 “cầu thủ được chỉ định” (hai đội còn lại cùng chỉ định), tổng 6 người vào vòng chọn lần 2.","各チーム2人を放出：自チームが選ぶ「自己指名選手」＋他2チームが共同で指名する「指名選手」。計6人で再ドラフト。")+'</div>'+
+   '<div class="m" style="margin:8px 0 4px">'+L("二次選秀順序（積分低的先選，S 型）：","Thứ tự chọn lần 2 (điểm thấp chọn trước, kiểu chữ S):","再ドラフトの順番（ポイントの低いチームから、S字方式）：")+'</div><div class="pick">'+o2.map(function(x,i){return tm(x)+(i<5?" → ":"");}).join("")+'</div>'+
+   (t.A===t.B||t.B===t.C||t.A===t.C?'<div class="sm" style="margin-top:6px">'+L("有隊伍積分相同時，先後請老師決定。","Khi có đội bằng điểm, thứ tự do giáo viên quyết định.","同じポイントのチームがある場合、順番は先生が決めます。")+'</div>':"")+'</div>';
+  }
+ }
+ return '<section id="s6"><h2>'+L("能力平衡：要不要交易？","Cân bằng năng lực: có cần trao đổi?","戦力バランス：トレードは必要？")+'</h2>'+
+ '<div class="sub">'+L("團隊能力積分 ＝ 全隊每人「個人表現積分」加總（每人 1–10 分，依三對三表現、加分技術測驗、出席表現；下週選秀時公佈）。三隊差距須在 8 分以內。","Điểm năng lực đội = tổng “điểm thể hiện cá nhân” của mọi thành viên (mỗi người 1–10 điểm, theo thể hiện 3 đấu 3, bài kiểm tra kỹ thuật cộng điểm, chuyên cần; công bố khi chọn người tuần sau). Chênh lệch ba đội phải trong 8 điểm.","チーム能力ポイント＝全員の「個人パフォーマンスポイント」の合計（1人1–10点。3対3の活躍、加点技術テスト、出席状況で算出。来週のドラフト時に発表）。3チームの差は8以内。")+'</div>'+
+ '<div class="card"><h3>'+L("輸入三隊的團隊能力積分","Nhập điểm năng lực của ba đội","3チームのチーム能力ポイントを入力")+'</h3>'+inputs+'<button class="btn gold" data-act="calc" style="margin-top:8px">'+L("判斷","Kiểm tra","判定する")+'</button></div>'+res+'</section>';
+}
+function secRules(){
+ var r=[[L("女生得分 2 倍","Điểm của nữ được tính gấp đôi","女子の得点は2倍")],
+ [L("女生控球時，男生不得以手抄截","Khi nữ đang giữ bóng, nam không được dùng tay cướp bóng","女子がボールを持っている間、男子は手でボールを奪ってはいけない")],
+ [L("女生投籃時，男生不得以手封阻","Khi nữ ném rổ, nam không được dùng tay chặn","女子のシュート時、男子は手でブロックしてはいけない")],
+ [L("女生可持球移動，且可以不運球；但雙腳於某點停留 1 秒後，不可再移動","Nữ được cầm bóng di chuyển và có thể không cần rê bóng; nhưng khi hai chân đứng yên tại một điểm 1 giây thì không được di chuyển nữa","女子はボールを持って移動してよく、ドリブルしなくてもよい。ただし両足を一か所に1秒置いたら、再び動いてはいけない")]];
+ return '<section id="s7"><h2>'+L("女生特殊規則","Quy tắc đặc biệt dành cho nữ","女子の特別ルール")+'</h2>'+
+ r.map(function(x,i){return '<div class="card"><span class="tag">'+(i+1)+'</span>'+x[0]+'</div>';}).join("")+
+ '<div class="card"><h3>'+L("隊伍可以提案新增特殊規則","Các đội có thể đề xuất thêm quy tắc đặc biệt","チームは特別ルールを提案できる")+'</h3><div>'+L("各隊討論 → 隊長會議提案 → 表決通過，後續比賽實施。","Thảo luận trong đội → đội trưởng đề xuất tại cuộc họp → biểu quyết thông qua, áp dụng từ các trận sau.","チームで話し合う → キャプテン会議で提案 → 採決で可決されたら以後の試合で実施。")+'</div>'+
+ '<div class="m" style="margin-top:6px">'+L("例：助攻另加計 1 分；比賽最後 2 分鐘，三分球投中計分雙倍。","Ví dụ: kiến tạo được cộng thêm 1 điểm; 2 phút cuối trận, ném ba điểm trúng được tính gấp đôi.","例：アシストに1点追加／試合最後の2分間は3ポイントシュートが2倍。")+'</div>'+
+ '<div style="margin-top:8px"><span class="tag">1</span>'+L("老師有能力實施","Giáo viên có khả năng thực hiện","先生が実施できること")+'<br><span class="tag">2</span>'+L("不可造成比賽公平性嚴重失衡","Không được làm mất công bằng của trận đấu một cách nghiêm trọng","試合の公平性を大きく損なわないこと")+'</div></div></section>';
+}
+function secQuiz(){
+ var Q=quiz(),q=S.q;
+ if(q.done){
+  var m=q.score>=Q.length?L("全對！你已經是賽制達人。","Đúng hết! Bạn là chuyên gia về thể thức.","全問正解！ルールの達人です。"):q.score>=6?L("很不錯，再看一下答錯的地方。","Rất tốt, hãy xem lại chỗ sai.","よくできました。間違えた所をもう一度確認しましょう。"):L("再複習一次上面的規則，然後重來。","Hãy ôn lại các quy tắc ở trên rồi làm lại.","上のルールをもう一度見て、やり直してみましょう。");
+  return '<section id="s8"><h2>'+L("規則小測驗","Câu đố quy tắc","ルールクイズ")+'</h2><div class="card"><div class="big">'+q.score+' / '+Q.length+'</div><div style="margin:6px 0">'+m+'</div><div class="m">'+L("最長連續答對：","Chuỗi đúng dài nhất: ","最長連続正解：")+q.best+'</div><button class="btn gold" data-act="qreset" style="margin-top:10px">'+L("再玩一次","Chơi lại","もう一度")+'</button></div></section>';
+ }
+ var it=Q[q.i];
+ var opts=it.o.map(function(t,i){var c="opt";if(q.ans!==null){if(i===it.a)c+=" right";else if(i===q.ans)c+=" wrong";}return '<button class="'+c+'" data-act="ans" data-i="'+i+'"'+(q.ans!==null?" disabled":"")+'>'+t+'</button>';}).join("");
+ var fb=q.ans===null?"":('<div class="res '+(q.ans===it.a?"ok":"bad")+'" style="margin-top:10px">'+(q.ans===it.a?L("答對了！","Đúng rồi!","正解！"):L("答錯了。","Chưa đúng.","不正解。"))+' '+it.e+'</div><button class="btn gold" data-act="next" style="margin-top:10px">'+(q.i+1>=Q.length?L("看結果","Xem kết quả","結果を見る"):L("下一題","Câu tiếp","次の問題"))+'</button>');
+ return '<section id="s8"><h2>'+L("規則小測驗","Câu đố quy tắc","ルールクイズ")+'</h2><div class="sub">'+L("連續答對會累積連擊","Trả lời đúng liên tiếp sẽ tích chuỗi","連続で正解するとコンボが増えます")+'</div>'+
+ '<div class="card"><div class="prog"><i style="width:'+Math.round(q.i/Q.length*100)+'%"></i></div><div class="m">'+(q.i+1)+' / '+Q.length+'　'+L("得分 ","Điểm ","スコア ")+q.score+(q.streak>1?'　🔥 '+q.streak:'')+'</div><div class="big" style="margin-top:6px">'+it.q+'</div>'+opts+fb+'</div></section>';
+}
+
+var navDef=function(){return [["s1",L("總覽","Tổng quan","全体")],["s2",L("期中成績","Điểm giữa kỳ","中間成績")],["s3",L("預賽","Vòng loại","予選")],["s4",L("決賽","Chung kết","決勝")],["s5",L("選秀","Chọn người","ドラフト")],["s6",L("交易","Trao đổi","トレード")],["s7",L("女生規則","Quy tắc nữ","女子ルール")],["s8",L("小測驗","Câu đố","クイズ")]];};
+
+function render(){
+ document.documentElement.lang=lang==="vi"?"vi":lang==="ja"?"ja":"zh-Hant";
+ document.getElementById("hk").textContent=L("體育興趣選項課・籃球班","Môn tự chọn thể dục・Lớp bóng rổ","体育選択科目・バスケットボール");
+ document.getElementById("ht").textContent=L("後半學期賽制，邊玩邊懂","Thể thức nửa học kỳ sau: vừa chơi vừa hiểu","後半学期のルール、遊びながら理解");
+ document.getElementById("lang").innerHTML=langs.map(function(x){return '<button class="chip'+(x[0]===lang?" on":"")+'" data-act="lang" data-l="'+x[0]+'">'+x[1]+'</button>';}).join("");
+ document.getElementById("nav").innerHTML=navDef().map(function(x){return '<a href="#'+x[0]+'">'+x[1]+'</a>';}).join("");
+ document.getElementById("app").innerHTML=secOverview()+secMid()+secPrelim()+secFinal()+secDraft()+secTrade()+secRules()+secQuiz();
+ document.getElementById("foot").textContent=L("以中文為準。翻譯僅供輔助。","Lấy tiếng Trung làm chuẩn. Bản dịch chỉ mang tính hỗ trợ.","中国語が正本です。翻訳は補助です。");
+}
+
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-act]");if(!el||el.tagName==="INPUT"||el.tagName==="SELECT")return;
+ var a=el.getAttribute("data-act");buzz();
+ if(a==="lang"){lang=el.getAttribute("data-l");try{localStorage.setItem("bb_lang",lang);}catch(x){}}
+ else if(a==="game")S.game=+el.getAttribute("data-i");
+ else if(a==="fin"){var i=+el.getAttribute("data-i"),v=el.getAttribute("data-v");S.fin[i]=S.fin[i]===v?null:v;}
+ else if(a==="pick"){var n=dNext();var g=el.getAttribute("data-g");if(n.need&&n.need!==g)return;if(n.pool.b+n.pool.g<=0)return;if((g==="M"&&n.pool.b<=0)||(g==="F"&&n.pool.g<=0))return;S.d.picks.push({t:n.team,g:g});}
+ else if(a==="undo")S.d.picks.pop();
+ else if(a==="reset")S.d.picks=[];
+ else if(a==="calc")S.tr.done=true;
+ else if(a==="ans"){if(S.q.ans!==null)return;var j=+el.getAttribute("data-i");var it=quiz()[S.q.i];S.q.ans=j;if(j===it.a){S.q.score++;S.q.streak++;if(S.q.streak>S.q.best)S.q.best=S.q.streak;}else S.q.streak=0;}
+ else if(a==="next"){S.q.i++;S.q.ans=null;if(S.q.i>=quiz().length)S.q.done=true;}
+ else if(a==="qreset")S.q={i:0,score:0,ans:null,done:false,streak:0,best:0};
+ else return;
+ var y=window.scrollY;render();window.scrollTo(0,y);
+});
+document.addEventListener("change",function(e){
+ var el=e.target,a=el.getAttribute&&el.getAttribute("data-act");if(!a)return;
+ var v=Math.max(0,Math.min(999,Math.floor(+el.value||0)));
+ if(a==="boys"){S.d.boys=v;S.d.picks=[];}
+ else if(a==="girls"){S.d.girls=v;S.d.picks=[];}
+ else if(a==="cap"){S.d.cap[el.getAttribute("data-t")]=el.value;S.d.picks=[];}
+ else if(a==="sc"){S.tr[el.getAttribute("data-t")]=v;S.tr.done=false;}
+ else return;
+ var y=window.scrollY;render();window.scrollTo(0,y);
+});
+render();
+})();
+</script>
+</body>
+</html>
