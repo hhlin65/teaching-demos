@@ -138,7 +138,7 @@ function s3(){const c=count(),g=Object.fromEntries(Object.entries(D.guess).map((
 const big=['T','S','M'].map(k=>[k,p[k]-g[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
 app.innerHTML=`<h1>你猜的，跟實際差多少？</h1>${key(['T','S','M'])}<div class="lab">我猜的</div>${bar(g,['T','S','M'],1)}<div class="lab">看影片記的 <span>${c.O?`有 ${c.O} 次按「其他」，沒有算進來`:''}</span></div>${bar(p,['T','S','M'],1)}
 <div class="box"><b>${Math.abs(big[1])<10?'你猜得很接近。':`猜得最不準的是「${C[big[0]][0]}」：你猜 ${g[big[0]]/10} 分鐘，實際大約 ${p[big[0]]/10} 分鐘。`}</b><p class="s">這些數字不是你的分數，多或少，要看你那堂課想教什麼。</p></div>
-<h2>大家什麼時候在等？找橘色</h2>${seqs()}<h2 id="rq">這 10 分鐘，有多少是靠回想的？</h2><p class="s">看不到大家、只能回想的，算在這裡。老實選就好，沒有對錯。</p><div class="rcs" id="rc" role="group" aria-labelledby="rq">${RC.map(x=>`<button data-r="${x}" aria-pressed="${D.recall===x}">${x}</button>`).join('')}</div><button class="btn" id="ok">送出我的紀錄</button><p class="s" style="margin-top:10px">這個還不是交卷。送出以後，會看到老師和 AI 怎麼判斷同一段影片，還有三題要寫。</p>`;
+<h2>大家什麼時候在等？找橘色</h2>${seqs()}<h2 id="rq">這 10 分鐘，有多少是靠回想的？</h2><p class="s">看不到大家、只能回想的，算在這裡。老實選就好，沒有對錯。</p><div class="rcs" id="rc" role="group" aria-labelledby="rq">${RC.map(x=>`<button data-r="${x}" aria-pressed="${D.recall===x}">${x}</button>`).join('')}</div><button class="btn" id="ok">送出我的紀錄</button><p class="s" style="margin-top:10px">還沒結束。送出以後，會看到老師和 AI 怎麼判斷同一段影片，還有三題要寫。</p>`;
 $('rc').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.recall=b.dataset.r;save();[...$('rc').children].forEach(x=>x.setAttribute('aria-pressed',x===b));const x=$('err');if(x)x.hidden=true};
 $('ok').onclick=e=>{if(!D.recall)return fail('先選「有多少是靠回想的」，再送出。');busy(e.currentTarget,'送出中…',async()=>{const r=await api('record',payload());D.cmp=r.cmp||null;D.sent=true;save();go(4)})}}
 
@@ -153,10 +153,10 @@ return`<h2>同一段影片，${w.length===3?'三個人':'兩個人'}怎麼判斷
 <div class="lab" style="margin-top:16px">${n} 次裡，有幾次按一樣？</div><div class="same">${pr.join('')}</div>
 <div class="note"><b>不會全部一樣，這很正常。</b>同一個人看兩次，也常常會有一點不同。這不是分數，也沒有標準答案。</div>
 ${at==null?'':`<div class="note"><b>${mm(at)} 到 ${mm(at+60)}，判斷差最多。</b>再看一次：你會怎麼按？別人為什麼按得不一樣？<button class="btn l" id="seg" data-t="${at}" style="margin-top:10px">看這一段</button><div id="segv"></div></div>`}`}
-function s4(){app.innerHTML=`<h1>想一想，下次要怎麼改</h1>${cmpBox()}${Q.map(q=>`<label for="${q[0]}">${q[1]}</label><textarea id="${q[0]}" maxlength="1000" placeholder="${q[2]}">${esc(D.ref[q[0]])}</textarea>`).join('')}<button class="btn" id="ok">交卷</button>`;
+function s4(){app.innerHTML=`<h1>想一想，下次要怎麼改</h1>${cmpBox()}${Q.map(q=>`<label for="${q[0]}">${q[1]}</label><textarea id="${q[0]}" maxlength="1000" placeholder="${q[2]}">${esc(D.ref[q[0]])}</textarea>`).join('')}<button class="btn" id="ok">送出</button>`;
 if($('seg'))$('seg').onclick=()=>{const v=$('segv');v.innerHTML=`<iframe style="width:100%;aspect-ratio:16/9;border:0;margin-top:10px" allow="autoplay" src="https://www.youtube.com/embed/${esc(D.yt)}?start=${$('seg').dataset.t}&autoplay=1&playsinline=1&rel=0"></iframe>`;v.scrollIntoView({block:'nearest'})};
 Q.forEach(q=>$(q[0]).oninput=e=>{D.ref[q[0]]=e.target.value;save()});
 $('ok').onclick=e=>{const miss=Q.find(q=>(D.ref[q[0]]||'').trim().length<5);if(miss){fail(`「${miss[1]}」還沒寫，或太短了。`);$(miss[0]).focus();return}busy(e.currentTarget,'送出中…',async()=>{await api('reflect',{...payload(),ref:D.ref});go(5)})}}
-function s5(){app.innerHTML=`<div class="done"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#22874f"/><path d="M24 43l13 13 24-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>收到了，${esc(D.name)}</h1><p>交卷完成，老師已經看得到你按的和你寫的。</p><p class="s">想補充的話，改完再送一次，老師會看最新的那一份。</p></div><button class="btn l" id="bk" style="margin-top:22px">回去改我寫的</button>`;$('bk').onclick=()=>go(4)}
+function s5(){app.innerHTML=`<div class="done"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#22874f"/><path d="M24 43l13 13 24-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>收到了，${esc(D.name)}</h1><p>送出成功，老師已經看得到你按的和你寫的。</p><p class="s">想補充的話，改完再送一次，老師會看最新的那一份。</p></div><button class="btn l" id="bk" style="margin-top:22px">回去改我寫的</button>`;$('bk').onclick=()=>go(4)}
 go(TC?0:Math.min(D.step||0,5));
 </script></body></html>
