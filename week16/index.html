@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
+<title>看見自己的教學</title>
+<style>
+:root{--nb:#263b60;--gd:#d99f46;--dg:#8a5e14;--cr:#edebe6;--bg:#faf9f6;--sub:#3e4f6e;--line:#d5dce7;--T:#2b67c4;--S:#22874f;--M:#b35708;--R:#e39a2b;--O:#626d80;--L:#2b67c4;--F:#22874f;--W:#7a4fa8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(38,59,96,.12)}
+body{margin:0;background:var(--bg);color:var(--nb);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{background:var(--nb);color:var(--cr);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{font-size:18px}header span{font-size:14px;color:#cbd4e4;white-space:nowrap}
+.steps{display:flex;gap:4px;padding:0 16px 10px;background:var(--nb)}.steps i{flex:1;height:5px;border-radius:5px;background:#4b6490}.steps i.on{background:var(--gd)}
+main{max-width:620px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:25px;line-height:1.35;margin:4px 0 8px}h2{font-size:19px;margin:22px 0 8px}p{margin:6px 0}.s{color:var(--sub);font-size:15px}
+label{display:block;font-weight:700;margin:16px 0 5px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1.5px solid #aebbd0;border-radius:11px;background:#fff;color:inherit}
+textarea{min-height:104px;resize:vertical}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;transition:transform .08s,filter .08s}
+button:active,button.hit{transform:scale(.96);filter:brightness(.9)}button:disabled{opacity:.42;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:13px;background:var(--nb);color:#fff;font-weight:700;font-size:18px;margin-top:18px}
+.btn.l{background:#e4eaf4;color:var(--nb);min-height:46px;font-size:16px;margin:0}
+.spin::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 9px 0 0;vertical-align:middle;border:3px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.def{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tag{flex:none;width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.def b{display:block;line-height:1.4}.def span{font-size:15px;color:var(--sub);line-height:1.5;display:block}
+.guess{display:grid;grid-template-columns:1fr 50px 58px 50px;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.guess button{height:50px;border:0;border-radius:12px;background:#e4eaf4;font-size:25px;font-weight:700}.guess output{text-align:center;font-size:27px;font-weight:800;color:var(--c)}
+.guess b{color:var(--c)}.sum{padding:10px 13px;border-radius:11px;background:#fff3dd;font-weight:700;margin-top:6px}.sum.ok{background:#e2f2e8;color:#176038}
+#vid{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:8px;margin:-18px -16px 0}
+#stage{position:relative;background:#000;aspect-ratio:16/9;max-height:46vh;margin:0 auto}#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prog{height:7px;background:#dde4ef}.prog i{display:block;height:100%;width:0;background:var(--gd);transition:width .2s}
+.ask{font-size:19px;font-weight:800;margin:8px 0 2px;min-height:32px}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.code{min-height:86px;border:0;border-radius:15px;background:var(--c);color:#fff;text-align:left;padding:10px 13px;line-height:1.35}.code b{font-size:19px;display:block}.code span{font-size:14px;display:block;margin-top:2px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.tools .btn{font-size:14px;padding:0 3px}
+.bar{display:flex;height:44px;border-radius:10px;overflow:hidden;background:#e5eaf2}.bar i{display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;font-size:15px;min-width:0;overflow:hidden}
+.lab{display:flex;justify-content:space-between;font-weight:700;margin:15px 0 5px;gap:10px}.lab span{font-weight:400;font-size:14px;color:var(--sub)}
+.seq{display:grid;grid-template-columns:76px 1fr;gap:6px 9px;align-items:center;font-size:14px}.seq div{display:flex;height:24px;border-radius:6px;overflow:hidden;background:#e5eaf2}.seq div i{flex:1}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:9px 0}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.rcs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.rcs button{min-height:50px;border:2px solid #aebbd0;border-radius:12px;background:#fff;font-weight:700}.rcs [aria-pressed=true]{background:var(--nb);border-color:var(--nb);color:#fff}
+.box{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;margin-top:14px}.note{background:#fff3dd;border-radius:12px;padding:11px 14px;margin-top:12px}
+.err{background:#fde8e4;color:#8d2514;border-radius:11px;padding:10px 13px;margin-top:12px}.done{text-align:center;padding-top:34px}.done svg{width:84px}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><b>看見自己的教學</b><span id="who"></span></header><div class="steps" id="steps" aria-hidden="true"></div>
+<main id="app" aria-live="off"></main>
+<script src="config.js"></script>
+<script>
+'use strict';
+/* 學生版系統觀察：填資料 → 先猜 → 自己記 → 看結果並送出 → 看整堂分析、寫反思 → 完成 */
+const CFG=window.OBS_CONFIG||{};                       // {api:"…/exec"}；沒有就用 demo.js 的假資料
+const C={T:['在聽','大家停下來，聽講解、看示範','T'],S:['在動','一半以上的人在練習、比賽、做操','S'],M:['在等','排隊、等口令、換場地、拿器材','M'],O:['其他','休息、老師過來講評，或真的想不起來','O']};
+/* 整堂分析：AI 看的是「教學的人」 */
+const A={L:'講解示範',F:'邊練邊指導',W:'安靜觀察',M:'整隊換場',O:'其他'},AK=['L','F','W','M'],RC=['幾乎沒有','一小部分','大約一半','一半以上'];
+const STEP=10,LEN=600,Q=[['q1','哪裡跟你想的不一樣？','例：我以為 10 分鐘裡，大家動了 7 分鐘，結果只有……'],['q2','那時候為什麼會這樣？','場地太小？人太多？球不夠？還是講太久？'],['q3','下次只改一件事，你要怎麼改？','寫清楚，讓別人一看就知道怎麼做']];
+const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const KEY='obs-student-1',K0=new URLSearchParams(location.search).get('k')||'';
+let D=read(),code=K0||D.k||'',P=null,wait=false,target=null,list=null,lead=0;
+function read(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1)return d}catch(e){}return{v:1,step:0,sid:'',name:'',vid:'',guess:{T:0,S:0,M:0},recall:'',segs:null,rec:{},hist:[],ref:{},ai:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b&&!b.disabled){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),160);navigator.vibrate&&navigator.vibrate(8)}});
+async function api(action,data){
+  if(!CFG.api){if(!window.OBS_DEMO)throw Error('還沒接上老師的試算表。');await new Promise(r=>setTimeout(r,500));return window.OBS_DEMO(action,data)}
+  let last;for(let i=0;i<3;i++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+    const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action,code,...data}),signal:c.signal});clearTimeout(t);const j=await r.json();
+    if(!j.ok){const e=Error(j.msg||'沒有成功，請再試一次。');e.stop=true;throw e}return j}catch(e){if(e.stop)throw e;last=e;await new Promise(r=>setTimeout(r,900*(i+1)))}}
+  throw Error('網路不穩，沒有送出去。你的紀錄還在這支手機裡，等一下再按一次。')}
+async function busy(b,txt,fn){if(b.disabled)return;const old=b.textContent;b.disabled=true;b.classList.add('spin');b.textContent=txt;const x=$('err');if(x)x.hidden=true;try{await fn()}catch(e){fail(e.message)}finally{b.disabled=false;b.classList.remove('spin');b.textContent=old}}
+function fail(m){let x=$('err');if(!x){x=document.createElement('p');x.id='err';x.className='err';x.setAttribute('role','alert');app.append(x)}x.hidden=false;x.textContent=m;x.scrollIntoView({block:'nearest'})}
+function go(n){if(P){P.destroy();P=null}D.step=n;save();[s0,s1,s2,s3,s4,s5][n]();$('steps').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('who').textContent=n<5?`第 ${n+1} 步／共 5 步`:'完成';scrollTo(0,0)}
+const tag=k=>`<div class="tag" style="--c:var(--${k})">${k==='O'?'他':k}</div>`,def=k=>`<div class="def">${tag(k)}<div><b>${C[k][0]}</b><span>${C[k][1]}</span></div></div>`;
+
+/* 1 填資料、選影片 */
+function s0(){app.innerHTML=`<h1>找到你的影片</h1><p class="s">選你教的那堂課。這學期沒有上台教的同學，選你當助教的那一堂。</p>
+${CFG.api&&!K0?`<label for="kc">課堂代碼（看投影幕）</label><input id="kc" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(code)}">`:''}
+<label for="sid">學號</label><input id="sid" inputmode="text" autocomplete="off" maxlength="20" value="${esc(D.sid)}"><label for="nm">姓名</label><input id="nm" autocomplete="off" maxlength="20" value="${esc(D.name)}">
+<label for="vd">影片</label><select id="vd"><option value="">載入中…</option></select>
+<button class="btn" id="ok" disabled>下一步</button><p class="s" style="margin-top:14px">你填的資料只有老師看得到。</p>`;
+const fill=()=>{$('vd').innerHTML='<option value="">請選課名</option>'+list.map(v=>`<option value="${esc(v.id)}">${esc(v.title)}</option>`).join('');$('vd').value=list.some(v=>v.id===D.vid)?D.vid:'';$('ok').disabled=false};
+const get=()=>api('list',{}).then(r=>{D.k=code;list=r.videos;const x=$('err');if(x)x.hidden=true;if(D.step===0)fill()}).catch(e=>{$('vd').innerHTML='<option value="">讀不到影片清單</option>';fail(e.message)});
+if($('kc'))$('kc').oninput=e=>{code=e.target.value.trim();if(code.length>=4)get()};
+if(list)fill();else if(code||!CFG.api)get();else $('vd').innerHTML='<option value="">先填課堂代碼</option>';
+$('ok').onclick=()=>{const sid=$('sid').value.trim().toUpperCase(),name=$('nm').value.trim(),vid=$('vd').value;if(!sid||!name||!vid)return fail('學號、姓名、影片都要填。');
+const diff=vid!==D.vid||sid!==D.sid;if(diff&&Object.keys(D.rec).length&&!confirm('換影片或換人，前面按過的都會不見。確定要換嗎？'))return;
+if(diff)Object.assign(D,{guess:{T:0,S:0,M:0},recall:'',segs:null,rec:{},hist:[],ref:{},ai:null});const v=list.find(x=>x.id===vid);Object.assign(D,{sid,name,vid,title:v.title,yt:v.yt,start:v.start,act:v.act||''});go(1)}}
+
+/* 2 先猜 */
+function s1(){app.innerHTML=`<h1>先猜猜看</h1><p>只猜 <b>10 分鐘</b>，就是你那堂課的主要活動${D.act?`：<b>${esc(D.act)}</b>`:''}。大家在聽、在動、在等，各有幾分鐘？</p><div id="gs"></div><p class="sum" id="sum"></p>
+<button class="btn" id="ok">猜好了，去看影片</button><p class="s" style="margin-top:12px">照你的印象猜就好，猜錯沒關係，等一下看影片就知道。</p>`;
+const dr=()=>{$('gs').innerHTML=['T','S','M'].map(k=>`<div class="guess" style="--c:var(--${k})"><div><b>${C[k][0]}</b><div class="s">${C[k][1]}</div></div><button data-k="${k}" data-n="-1" aria-label="${C[k][0]}減一分鐘">−</button><output>${D.guess[k]}</output><button data-k="${k}" data-n="1" aria-label="${C[k][0]}加一分鐘">＋</button></div>`).join('');
+const n=D.guess.T+D.guess.S+D.guess.M;$('sum').textContent=n===10?'剛好 10 分鐘':n<10?`還差 ${10-n} 分鐘`:`多了 ${n-10} 分鐘`;$('sum').className='sum'+(n===10?' ok':'');$('ok').disabled=n!==10};dr();
+$('gs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=D.guess[k]+ +b.dataset.n,n=D.guess.T+D.guess.S+D.guess.M;if(v<0||v>10||(+b.dataset.n>0&&n>=10))return;D.guess[k]=v;save();dr()};$('ok').onclick=()=>go(2)}
+
+/* 3 自己記 */
+const pts=()=>D.segs.flatMap(([a,b])=>{const r=[];for(let t=a+STEP;t<=b;t+=STEP)r.push(t);return r});
+/* 每個人都看 10 分鐘：老師選好的開始時間；沒填就取影片正中間；影片不到 10 分鐘就整支看 */
+function segs(dur,st){dur=Math.floor((dur-2)/STEP)*STEP;if(dur<=LEN)return[[0,Math.max(STEP,dur)]];const x=Number.isFinite(st)?st:(dur-LEN)/2,a=Math.max(0,Math.min(dur-LEN,Math.floor(x/STEP)*STEP));return[[a,a+LEN]]}
+function yt(){return new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>no(Error('連不上 YouTube，請檢查網路後重新整理。'));document.head.append(s)})}
+async function s2(){app.innerHTML=`<div id="vid"><div id="stage"></div><div class="prog"><i id="pg"></i></div></div><p class="ask" id="ask" aria-live="polite">影片載入中…</p><p class="s" id="sub"></p>
+<div class="codes" id="codes">${['T','S','M','O'].map(k=>`<button class="code" data-c="${k}" style="--c:var(--${k})" disabled><b>${C[k][0]}</b><span>${C[k][1]}</span></button>`).join('')}</div>
+<div class="tools"><button class="btn l" id="pp">播放</button><button class="btn l" id="again">重看 10 秒</button><button class="btn l" id="undo">改上一個</button><button class="btn l" id="snd">開聲音</button></div>
+<p class="s" style="margin-top:12px">影片每 10 秒會自動暫停。看<b>暫停的畫面</b>，大部分的人在做什麼，就按哪一個。</p><p class="s"><b>畫面只拍到你，看不到大家？</b>開聲音聽，回想那時候大家在做什麼。真的想不起來，再按「其他」。</p><button class="btn" id="ok" hidden>看結果</button>`;
+const here=D.vid;try{await yt();const d=document.createElement('div');$('stage').append(d);
+await new Promise((ok,no)=>{const to=setTimeout(()=>no(Error('影片載入太久，請重新整理。你按過的都還在。')),25000);P=new YT.Player(d,{videoId:D.yt,playerVars:{rel:0,playsinline:1,controls:1,disablekb:1,fs:0,origin:location.origin},events:{onReady:()=>{clearTimeout(to);ok()},onError:e=>{clearTimeout(to);no(Error('這支影片放不出來（代碼 '+e.data+'），請告訴老師。'))}}})});
+P.mute();let n=0;while(!P.getDuration()&&n++<40)await new Promise(r=>setTimeout(r,150));
+if(!D.segs){let u=P.getDuration();if(!u){P.playVideo();n=0;while(!(u=P.getDuration())&&n++<60)await new Promise(r=>setTimeout(r,150));P.pauseVideo()}if(!u)throw Error('讀不到影片長度，請重新整理。');D.segs=segs(u,D.start);save()}
+}catch(e){return fail(e.message)}
+if(D.step!==2||here!==D.vid)return;
+const all=pts(),openT=()=>all.find(t=>!D.rec[t]);
+const dr=()=>{const k=all.filter(t=>D.rec[t]).length,x=target==null;$('pg').style.width=k/all.length*100+'%';$('sub').textContent=`按了 ${k} 次，總共要按 ${all.length} 次`;
+$('ask').textContent=x?'全部按完了！':wait?'大部分的人，在做什麼？':k?`看到 ${mm(target)} 會自動暫停`:'按「播放」開始';document.querySelectorAll('.code').forEach(b=>b.disabled=!wait);$('ok').hidden=!x;$('undo').disabled=!D.hist.length;$('codes').hidden=x;if(x)$('ok').scrollIntoView({block:'nearest'})};
+const aim=play=>{target=openT()??null;wait=false;if(target!=null){const a=target-STEP;if(Math.abs(P.getCurrentTime()-a)>1.2)P.seekTo(a,true);if(play)P.playVideo()}else P.pauseVideo();dr()};aim(false);
+$('codes').onclick=e=>{const b=e.target.closest('.code');if(!b||!wait)return;D.rec[target]=b.dataset.c;D.hist.push(target);save();aim(true)};
+$('pp').onclick=()=>{if(wait||target==null)return;P.getPlayerState()===1?P.pauseVideo():P.playVideo()};
+$('again').onclick=()=>{if(target==null)return;wait=false;P.seekTo(target-STEP,true);P.playVideo();dr()};
+$('undo').onclick=()=>{const t=D.hist.pop();if(t==null)return;delete D.rec[t];save();target=t;wait=false;P.seekTo(t-STEP,true);P.playVideo();dr()};
+$('snd').onclick=()=>{if(P.isMuted()){P.unMute();$('snd').textContent='關聲音'}else{P.mute();$('snd').textContent='開聲音'}};
+$('ok').onclick=()=>go(3)}
+setInterval(()=>{if(!P||!P.getPlayerState||D.step!==2||!$('pp'))return;const st=P.getPlayerState(),t=P.getCurrentTime();$('pp').textContent=st===1?'暫停':'播放';
+if(target!=null&&!wait&&st===1&&t>=target&&t<target+4){P.pauseVideo();wait=true;$('ask').textContent='大部分的人，在做什麼？';document.querySelectorAll('.code').forEach(b=>b.disabled=false)}
+else if(target!=null&&!wait&&st===1&&(t>=target+4||t<target-STEP-4)){if(++lead>4){lead=0;P.seekTo(target-STEP,true)}}else lead=0},100);
+
+/* 4 結果 */
+function pct(o,ks){const n=ks.reduce((a,k)=>a+(o[k]||0),0);if(!n)return Object.fromEntries(ks.map(k=>[k,0]));const r=ks.map(k=>{const x=(o[k]||0)/n*100;return[k,Math.floor(x),x%1]});let left=100-r.reduce((a,x)=>a+x[1],0);r.slice().sort((a,b)=>b[2]-a[2]).forEach(x=>{if(left-->0)x[1]++});return Object.fromEntries(r.map(x=>[x[0],x[1]]))}
+const count=()=>{const c={T:0,S:0,M:0,O:0};Object.values(D.rec).forEach(k=>c[k]++);return c};
+const nm=(k,ks)=>ks.includes('L')?A[k]:C[k][0];
+const bar=(p,ks,min)=>`<div class="bar" role="img" aria-label="${ks.map(k=>nm(k,ks)+' '+p[k]+'%').join('、')}">${ks.map(k=>`<i style="width:${p[k]}%;background:var(--${k})">${p[k]>=9?(min?p[k]/10+' 分':p[k]+'%'):''}</i>`).join('')}</div>`;
+const key=ks=>`<div class="key">${ks.map(k=>`<span><i style="background:var(--${k})"></i>${nm(k,ks)}</span>`).join('')}</div>`;
+const seqs=()=>`<div class="seq">${(()=>{const[a,b]=D.segs[0],m=a+Math.ceil((b-a)/20)*10;return m<b?[[a,m],[m,b]]:[[a,b]]})().map(([a,b],i)=>{let h='';for(let t=a+STEP;t<=b;t+=STEP)h+=`<i style="background:var(--${D.rec[t]})" title="${mm(t)} ${C[D.rec[t]]?.[0]||''}"></i>`;return`<span>${i?'後 5 分鐘':'前 5 分鐘'}</span><div>${h}</div>`}).join('')}</div>`;
+const payload=()=>{const c=count();return{sid:D.sid,name:D.name,vid:D.vid,guess:D.guess,count:c,recall:D.recall,seq:pts().map(t=>D.rec[t]||'-').join(''),segs:D.segs}};
+function s3(){const c=count(),g=Object.fromEntries(Object.entries(D.guess).map(([k,v])=>[k,v*10])),p=pct(c,['T','S','M']);
+const big=['T','S','M'].map(k=>[k,p[k]-g[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+app.innerHTML=`<h1>你猜的，跟實際差多少？</h1>${key(['T','S','M'])}<div class="lab">我猜的</div>${bar(g,['T','S','M'],1)}<div class="lab">看影片記的 <span>${c.O?`有 ${c.O} 次按「其他」，沒有算進來`:''}</span></div>${bar(p,['T','S','M'],1)}
+<div class="box"><b>${Math.abs(big[1])<10?'你猜得很接近。':`猜得最不準的是「${C[big[0]][0]}」：你猜 ${g[big[0]]/10} 分鐘，實際大約 ${p[big[0]]/10} 分鐘。`}</b><p class="s">這些數字不是你的分數，多或少，要看你那堂課想教什麼。</p></div>
+<h2>大家什麼時候在等？找橘色</h2>${seqs()}<h2 id="rq">這 10 分鐘，有多少是靠回想的？</h2><p class="s">看不到大家、只能回想的，算在這裡。老實選就好，沒有對錯。</p><div class="rcs" id="rc" role="group" aria-labelledby="rq">${RC.map(x=>`<button data-r="${x}" aria-pressed="${D.recall===x}">${x}</button>`).join('')}</div><button class="btn" id="ok">送出我的紀錄</button><p class="s" style="margin-top:10px">這個還不是交卷。送出以後會看到老師的 AI 分析，還有三題要寫。</p>`;
+$('rc').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.recall=b.dataset.r;save();[...$('rc').children].forEach(x=>x.setAttribute('aria-pressed',x===b));const x=$('err');if(x)x.hidden=true};
+$('ok').onclick=e=>{if(!D.recall)return fail('先選「有多少是靠回想的」，再送出。');busy(e.currentTarget,'送出中…',async()=>{const r=await api('record',payload());D.ai=r.ai||null;D.sent=true;save();go(4)})}}
+
+/* 5 整堂分析與反思 */
+function aiBox(){const a=D.ai;if(!a)return'<div class="note">收到你的紀錄了！這支影片的分析，老師會在課堂上說明。</div>';const ks=AK,p=pct(a.count,ks);
+return`<h2>AI 看的是「你」：整支影片，你在做什麼？</h2>${key(ks)}${bar(p,ks)}<div class="lab" style="margin-top:12px">影片從頭到尾 <span>一條線是 10 秒</span></div><div class="seq" style="grid-template-columns:1fr"><div style="height:30px">${[...a.seq].map(k=>`<i style="background:var(--${'LFWM'.includes(k)?k:'O'})"></i>`).join('')}</div></div>
+${a.note?`<div class="note"><b>這一段可以再看一次：</b>${esc(a.note)}${/\d+:\d\d/.test(a.note)?'<button class="btn l" id="seg" style="margin-top:10px">看這一段</button><div id="segv"></div>':''}</div>`:''}<p class="s">你剛剛記的是學員，AI 記的是教課的人，所以兩邊的數字不用比。灰色是老師講評、你自己下場一起打，或 AI 看不出來的時候。覺得 AI 看錯了，以影片為準。</p>`}
+function s4(){app.innerHTML=`<h1>想一想，下次要怎麼改</h1>${aiBox()}${Q.map(q=>`<label for="${q[0]}">${q[1]}</label><textarea id="${q[0]}" maxlength="1000" placeholder="${q[2]}">${esc(D.ref[q[0]])}</textarea>`).join('')}<button class="btn" id="ok">交卷</button>`;
+if($('seg'))$('seg').onclick=()=>{const[,m,s]=D.ai.note.match(/(\d+):(\d\d)/),v=$('segv');v.innerHTML=`<iframe style="width:100%;aspect-ratio:16/9;border:0;margin-top:10px" allow="autoplay" src="https://www.youtube.com/embed/${esc(D.yt)}?start=${m*60+ +s}&autoplay=1&playsinline=1&rel=0"></iframe>`;v.scrollIntoView({block:'nearest'})};
+Q.forEach(q=>$(q[0]).oninput=e=>{D.ref[q[0]]=e.target.value;save()});
+$('ok').onclick=e=>{const miss=Q.find(q=>(D.ref[q[0]]||'').trim().length<5);if(miss){fail(`「${miss[1]}」還沒寫，或太短了。`);$(miss[0]).focus();return}busy(e.currentTarget,'送出中…',async()=>{await api('reflect',{...payload(),ref:D.ref});go(5)})}}
+function s5(){app.innerHTML=`<div class="done"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#22874f"/><path d="M24 43l13 13 24-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>收到了，${esc(D.name)}</h1><p>交卷完成，老師已經看得到你按的和你寫的。</p><p class="s">想補充的話，改完再送一次，老師會看最新的那一份。</p></div><button class="btn l" id="bk" style="margin-top:22px">回去改我寫的</button>`;$('bk').onclick=()=>go(4)}
+go(Math.min(D.step||0,5));
+</script></body></html>
