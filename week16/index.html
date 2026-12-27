@@ -49,7 +49,7 @@ button:active,button.hit{transform:scale(.96);filter:brightness(.9)}button:disab
 'use strict';
 /* 學生版系統觀察：填資料 → 先猜 → 自己記 → 看結果並送出 → 和老師、AI 的判斷並排、寫反思 → 完成。網址加 &t=老師代碼 是老師版：選影片、按 60 次、存起來 */
 const CFG=window.OBS_CONFIG||{};                       // {api:"…/exec"}；沒有就用 demo.js 的假資料
-const C={T:['在聽','大家停下來，聽講解、看示範','T'],S:['在動','一半以上的人在練習、比賽、做操','S'],M:['在等','排隊、等口令、換場地、拿器材','M'],O:['其他','休息、老師過來講評，或真的想不起來','O']};
+const C={T:['在看、在聽','看示範、聽講解。輪到別人做，教練還在教，自己在旁邊看，也算','T'],S:['在動','一半以上的人在練習、比賽、做操','S'],M:['在等','排隊、等口令、換場地、拿器材，這時候沒有人在教','M'],O:['其他','休息、老師過來講評，或真的想不起來','O']};
 const RC=['幾乎沒有','一小部分','大約一半','一半以上'];
 const STEP=10,LEN=600,Q=[['q1','哪裡跟你想的不一樣？','例：我以為 10 分鐘裡，大家動了 7 分鐘，結果只有……'],['q2','那時候為什麼會這樣？','場地太小？人太多？球不夠？還是講太久？'],['q3','下次只改一件事，你要怎麼改？','寫清楚，讓別人一看就知道怎麼做']];
 const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -90,7 +90,7 @@ const diff=vid!==D.vid||sid!==D.sid;if(diff&&Object.keys(D.rec).length&&!confirm
 if(diff)Object.assign(D,{guess:{T:0,S:0,M:0},recall:'',segs:null,rec:{},hist:[],ref:{},cmp:null});const v=list.find(x=>x.id===vid);Object.assign(D,{sid,name,vid,title:v.title,yt:v.yt,start:v.start,act:v.act||''});go(1)}}
 
 /* 2 先猜 */
-function s1(){app.innerHTML=`<h1>先猜猜看</h1><p>只猜 <b>10 分鐘</b>，就是你那堂課的主要活動${D.act?`：<b>${esc(D.act)}</b>`:''}。大家在聽、在動、在等，各有幾分鐘？</p><div id="gs"></div><p class="sum" id="sum"></p>
+function s1(){app.innerHTML=`<h1>先猜猜看</h1><p>只猜 <b>10 分鐘</b>，就是你那堂課的主要活動${D.act?`：<b>${esc(D.act)}</b>`:''}。大家在看在聽、在動、在等，各有幾分鐘？</p><div id="gs"></div><p class="sum" id="sum"></p>
 <button class="btn" id="ok">猜好了，去看影片</button><p class="s" style="margin-top:12px">照你的印象猜就好，猜錯沒關係，等一下看影片就知道。</p>`;
 const dr=()=>{$('gs').innerHTML=['T','S','M'].map(k=>`<div class="guess" style="--c:var(--${k})"><div><b>${C[k][0]}</b><div class="s">${C[k][1]}</div></div><button data-k="${k}" data-n="-1" aria-label="${C[k][0]}減一分鐘">−</button><output>${D.guess[k]}</output><button data-k="${k}" data-n="1" aria-label="${C[k][0]}加一分鐘">＋</button></div>`).join('');
 const n=D.guess.T+D.guess.S+D.guess.M;$('sum').textContent=n===10?'剛好 10 分鐘':n<10?`還差 ${10-n} 分鐘`:`多了 ${n-10} 分鐘`;$('sum').className='sum'+(n===10?' ok':'');$('ok').disabled=n!==10};dr();
@@ -104,7 +104,7 @@ function yt(){return new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();w
 async function s2(){app.innerHTML=`<div id="vid"><div id="stage"></div><div class="prog"><i id="pg"></i></div></div><p class="ask" id="ask" aria-live="polite">影片載入中…</p><p class="s" id="sub"></p>
 <div class="codes" id="codes">${['T','S','M','O'].map(k=>`<button class="code" data-c="${k}" style="--c:var(--${k})" disabled><b>${C[k][0]}</b><span>${C[k][1]}</span></button>`).join('')}</div>
 <div class="tools"><button class="btn l" id="pp">播放</button><button class="btn l" id="again">重看 10 秒</button><button class="btn l" id="undo">改上一個</button><button class="btn l" id="snd">開聲音</button></div>
-<p class="s" style="margin-top:12px">影片每 10 秒會自動暫停。看<b>暫停的畫面</b>，大部分的人在做什麼，就按哪一個。</p><p class="s">${TC?'<b>畫面只拍到教的人，看不到大家？</b>開聲音聽，想一下那時候大家應該在做什麼。真的看不出來，再按「其他」。':'<b>畫面只拍到你，看不到大家？</b>開聲音聽，回想那時候大家在做什麼。真的想不起來，再按「其他」。'}</p><button class="btn" id="ok" hidden>${TC?'存起來，看下一支':'看結果'}</button>${TC?'<div class="tools" style="margin-top:14px;grid-template-columns:1fr 1fr"><button class="btn l" id="fast">快轉 1.5 倍</button><button class="btn l" id="home">回影片清單</button></div>':''}`;
+<p class="s" style="margin-top:12px">影片每 10 秒會自動暫停。看<b>暫停的畫面</b>，大部分的人在做什麼，就按哪一個。<b>記得開聲音</b>，才聽得出教練是不是還在教。</p><p class="s">${TC?'<b>畫面只拍到教的人，看不到大家？</b>開聲音聽，想一下那時候大家應該在做什麼。真的看不出來，再按「其他」。':'<b>畫面只拍到你，看不到大家？</b>開聲音聽，回想那時候大家在做什麼。真的想不起來，再按「其他」。'}</p><button class="btn" id="ok" hidden>${TC?'存起來，看下一支':'看結果'}</button>${TC?'<div class="tools" style="margin-top:14px;grid-template-columns:1fr 1fr"><button class="btn l" id="fast">快轉 1.5 倍</button><button class="btn l" id="home">回影片清單</button></div>':''}`;
 const here=D.vid;try{await yt();const d=document.createElement('div');$('stage').append(d);
 await new Promise((ok,no)=>{const to=setTimeout(()=>no(Error('影片載入太久，請重新整理。你按過的都還在。')),25000);P=new YT.Player(d,{videoId:D.yt,playerVars:{rel:0,playsinline:1,controls:1,disablekb:1,fs:0,origin:location.origin},events:{onReady:()=>{clearTimeout(to);ok()},onError:e=>{clearTimeout(to);no(Error('這支影片放不出來（代碼 '+e.data+'），請告訴老師。'))}}})});
 P.mute();let n=0;while(!P.getDuration()&&n++<40)await new Promise(r=>setTimeout(r,150));
