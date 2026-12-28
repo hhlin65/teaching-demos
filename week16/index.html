@@ -55,6 +55,8 @@ const STEP=10,LEN=600,Q=[['q1','哪裡跟你想的不一樣？','例：我以為
 const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
 const KEY=/[?&]t=/.test(location.search)?'obs-teacher-1':'obs-student-1',K0=new URLSearchParams(location.search).get('k')||'',TC=new URLSearchParams(location.search).get('t')||'';
+/* 老師版重看：網址加 &again=影片代號-次數，同一個次數只會清掉一次，之後再點就接著按 */
+let RD=TC&&new URLSearchParams(location.search).get('again')||'';
 let D=read(),code=K0||D.k||'',P=null,wait=false,target=null,list=null,lead=0;
 function read(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===1)return d}catch(e){}return{v:1,step:0,sid:'',name:'',vid:'',guess:{T:0,S:0,M:0},recall:'',segs:null,rec:{},hist:[],ref:{},cmp:null,box:{}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
@@ -73,7 +75,7 @@ const tag=k=>`<div class="tag" style="--c:var(--${k})">${k==='O'?'他':k}</div>`
 /* 老師版：選影片，按過的自動存在這台機器，按完再存進試算表 */
 function t0(){app.innerHTML='<h1>看影片，按 60 次</h1><p>每 10 秒會自動暫停，看大部分的<b>學員</b>在做什麼就按哪一個。中途可以離開，下次接著按。</p><div id="tl"><p class="s">載入中…</p></div>';
 api('list',{}).then(r=>{list=r.videos;const done=r.done||[];if(!$('tl'))return;$('tl').innerHTML=list.map(v=>{const n=Object.keys(D.box[v.id]?.rec||{}).length,ok=done.includes(v.id);return`<button class="btn l" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left" data-v="${esc(v.id)}"><span>${esc(v.title)}</span><span class="s">${ok?'存好了 ✓':n?`按了 ${n} 次`:'還沒看'}</span></button>`}).join('')+`<p class="s" style="margin-top:16px">存好 ${list.filter(v=>done.includes(v.id)).length} 支，共 ${list.length} 支。</p>`;
-$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=list.find(x=>x.id===b.dataset.v),x=D.box[v.id]=D.box[v.id]||{rec:{},hist:[]};Object.assign(D,{vid:v.id,title:v.title,yt:v.yt,start:v.start,act:v.act||'',segs:null,rec:x.rec,hist:x.hist});go(2)}}).catch(e=>fail(e.message))}
+$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=list.find(x=>x.id===b.dataset.v),x=D.box[v.id]=D.box[v.id]||{rec:{},hist:[]};Object.assign(D,{vid:v.id,title:v.title,yt:v.yt,start:v.start,act:v.act||'',segs:null,rec:x.rec,hist:x.hist});go(2)};if(RD){const k=RD,id=k.split('-')[0],b=[...$('tl').querySelectorAll('button')].find(x=>x.dataset.v===id);RD='';if(b){if(!(D.redo||{})[k]){delete D.box[id];D.redo={...D.redo,[k]:1};save()}b.click()}}}).catch(e=>fail(e.message))}
 
 /* 1 填資料、選影片 */
 function s0(){app.innerHTML=`<h1>找到你的影片</h1><p class="s">選你教的那堂課。這學期沒有上台教的同學，選你當助教的那一堂。</p>
